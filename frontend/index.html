@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b18">
+<title>ExoHunter | Search for Worlds Beyond</title>
+<style>
+:root{
+ --bg:#070b18;--panel:#10182b;--panel2:#141f37;--line:#263653;
+ --text:#eef3ff;--muted:#a5b4cf;--blue:#8da6ff;--violet:#b19aff;
+ --mint:#65e4bd;--gold:#ffd58a;--red:#ff929c;--radius:20px;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+ radial-gradient(ellipse at 75% 0%,rgba(86,102,190,.19),transparent 38%),
+ radial-gradient(ellipse at 5% 35%,rgba(59,123,154,.10),transparent 34%),
+ linear-gradient(180deg,#080d1d,#070b18 65%)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px max(5vw,22px);background:rgba(7,11,24,.84);backdrop-filter:blur(16px);border-bottom:1px solid rgba(120,145,190,.16)}
+.brand{font-weight:850;letter-spacing:.04em;font-size:19px}.brand b{color:var(--blue)}
+nav{display:flex;gap:24px;align-items:center;color:var(--muted);font-size:13px}
+nav a:hover{color:white}
+.status{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 11px;white-space:nowrap}
+main{overflow:hidden}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.hero{min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:72px 0 62px;position:relative}
+.eyebrow{color:var(--mint);font-size:11px;text-transform:uppercase;letter-spacing:.22em;font-weight:750}
+h1{font-size:clamp(44px,6.7vw,76px);line-height:1.02;letter-spacing:-.055em;margin:17px 0 20px;max-width:690px}
+.gradient{background:linear-gradient(100deg,#fff 10%,#b9c7ff 55%,#a8f4df);background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{font-size:16px;line-height:1.8;color:var(--muted);max-width:620px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:13px;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(100deg,#8da6ff,#b19aff);color:#091022;box-shadow:0 10px 35px rgba(130,147,255,.18)}
+.secondary{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line)}
+.hero-art{height:390px;position:relative;display:grid;place-items:center}
+.planet{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;position:relative;background:
+ radial-gradient(circle at 32% 28%,rgba(255,255,255,.7),transparent 4%),
+ radial-gradient(ellipse at 35% 30%,#a4b7ff 0,#6576c7 22%,#394d8c 48%,#18264b 72%,#0b142d 100%);
+ box-shadow:inset -30px -22px 55px #050916, inset 12px 10px 35px rgba(255,255,255,.16),0 0 80px rgba(106,128,255,.28)}
+.planet:before{content:"";position:absolute;inset:18% -18%;border:2px solid rgba(164,190,255,.55);border-radius:50%;transform:rotate(-19deg);box-shadow:0 0 18px rgba(138,164,255,.25)}
+.planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,transparent 35%,rgba(4,8,22,.58) 78%)}
+.moon{position:absolute;width:48px;height:48px;border-radius:50%;right:9%;top:18%;background:radial-gradient(circle at 32% 30%,#fff,#b8c2db 35%,#5e6b8a 78%);box-shadow:0 0 30px #8799d766}
+.orbit-label{position:absolute;bottom:15%;left:2%;border:1px solid #34466b;background:#0c1429cc;border-radius:12px;padding:10px 13px;font-size:11px;color:#c6d2ed;backdrop-filter:blur(8px)}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#dce5ff;box-shadow:0 0 10px #b9caff}
+.s1{top:13%;left:18%}.s2{top:26%;right:12%;width:2px;height:2px}.s3{bottom:18%;right:18%;width:4px;height:4px}.s4{top:8%;right:35%;width:2px;height:2px}.s5{bottom:27%;left:14%;width:2px;height:2px}
+.section{padding:62px 0}
+.section-head{max-width:720px;margin-bottom:28px}
+.section h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;margin:9px 0 10px}
+.section-intro{color:var(--muted);max-width:720px;margin:0;line-height:1.75}
+.panel{background:linear-gradient(145deg,rgba(18,29,52,.96),rgba(12,20,38,.96));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.transit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.transit-visual{min-height:245px;display:grid;place-items:center;overflow:hidden;position:relative}
+.star-disc{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8d7,#ffd58a 45%,#e98d57 78%);box-shadow:0 0 50px #ffbd6c66;position:relative}
+.transit-planet{width:33px;height:33px;border-radius:50%;background:#1a294d;border:1px solid #8798c9;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);box-shadow:0 0 18px #090f20}
+.transit-copy h3{margin:0 0 8px;font-size:20px}.transit-copy p{color:var(--muted);font-size:14px;line-height:1.75}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.step{padding:17px;border:1px solid var(--line);border-radius:14px;background:#0c1427}
+.step strong{display:block;color:var(--mint);font-size:11px;letter-spacing:.1em;margin-bottom:7px}.step span{font-size:13px;color:var(--muted)}
+.missions{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.mission{display:flex;flex-direction:column;min-height:250px;position:relative;overflow:hidden}
+.mission:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-55px;top:-55px;background:radial-gradient(circle,rgba(143,165,255,.18),transparent 70%)}
+.mission-no{font-size:11px;color:var(--mint);letter-spacing:.16em;font-weight:800}
+.mission h3{font-size:19px;margin:13px 0 8px}.mission p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 18px}
+.mission .btn{margin-top:auto;align-self:flex-start}
+.form-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.form-panel h3{margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:flex;align-items:center;gap:6px;color:#d1dcf0;font-size:12px;margin-bottom:7px}
+.field input{width:100%;background:#080f20;border:1px solid #2c3d5d;color:white;border-radius:10px;padding:11px 12px;outline:none}
+.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #8da6ff19}
+.info{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid #60749a;color:#b9c8e6;font-size:10px;cursor:help;position:relative}
+.info:hover:after{content:attr(data-tip);position:absolute;z-index:10;bottom:24px;left:50%;transform:translateX(-50%);width:220px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#17233d;color:#eaf0ff;font-size:11px;font-weight:400;line-height:1.5;box-shadow:0 8px 25px #0008}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.form-actions .btn{flex:1}
+.result{min-height:350px;position:sticky;top:90px}
+.result-empty{color:var(--muted);font-size:14px;line-height:1.8}
+.result .tag{color:var(--mint);font-size:10px;text-transform:uppercase;letter-spacing:.18em;font-weight:800}
+.prediction{font-size:23px;font-weight:850;margin:12px 0 2px;line-height:1.25}
+.prob{font-size:48px;font-weight:850;letter-spacing:-.04em;color:var(--mint);margin:8px 0 0}
+.meter{height:9px;background:#263550;border-radius:20px;overflow:hidden;margin:12px 0}
+.meter div{height:100%;background:linear-gradient(90deg,#5de0b0,#91a0ff);width:0}
+.note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:13px}
+.shap-list{padding-left:18px;color:#c9d5eb;font-size:12px;line-height:1.8}
+.shap-list li{margin:3px 0}
+.explorer-note{display:flex;gap:14px;align-items:flex-start}
+.explorer-icon{font-size:28px}
+.explorer-note p{color:var(--muted);font-size:13px;line-height:1.7;margin:5px 0 0}
+.glossary-tools{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.glossary-tools input{flex:1;max-width:420px;background:#0b1427;border:1px solid var(--line);border-radius:10px;color:white;padding:11px 13px}
+.glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.term{padding:15px;border:1px solid var(--line);background:#0d162a;border-radius:13px}
+.term strong{font-size:13px;color:#e7edff}.term p{font-size:12px;color:var(--muted);line-height:1.65;margin:6px 0 0}
+.term.hidden{display:none}
+.disclaimer{border-left:3px solid var(--gold);padding:12px 15px;background:#171a28;border-radius:0 10px 10px 0;color:#c6cde0;font-size:12px;line-height:1.7;margin-top:22px}
+footer{border-top:1px solid rgba(120,145,190,.16);padding:28px 20px 40px;text-align:center;color:#7f90ad;font-size:11px;line-height:1.7}
+.hidden{display:none!important}
+@media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:55px;min-height:auto}.hero-art{height:300px}.transit-grid,.form-layout{grid-template-columns:1fr}.missions{grid-template-columns:1fr 1fr}.glossary{grid-template-columns:1fr 1fr}.result{position:static}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}header{padding:13px 15px}.hero{padding:48px 0 35px}h1{font-size:46px}.hero-art{height:245px}.planet{width:210px}.missions,.glossary,.fields,.steps{grid-template-columns:1fr}.panel{padding:18px}.section{padding:48px 0}.prob{font-size:42px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#home">🪐 <b>EXO</b>HUNTER</a>
+ <nav><a href="#how">How it works</a><a href="#missions">Missions</a><a href="#analyzer">Analyzer</a><a href="#glossary">Glossary</a></nav>
+ <div class="status" id="apiStatus">Checking model…</div>
+</header>
+<main>
+<section class="wrap hero" id="home">
+ <div>
+  <div class="eyebrow">A machine-learning journey through the Kepler catalogue</div>
+  <h1><span class="gradient">The search for</span><br>worlds beyond.</h1>
+  <p class="lead">A tiny dip in a star's brightness can reveal a planet orbiting far beyond our Solar System. Explore real Kepler observations and let a machine-learning model examine the evidence.</p>
+  <div class="actions"><a class="btn primary" href="#missions">Start your discovery&nbsp; →</a><a class="btn secondary" href="#how">Explore the science</a></div>
+ </div>
+ <div class="hero-art" aria-label="Illustration of an exoplanet">
+  <i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i><i class="star s5"></i>
+  <div class="planet"></div><div class="moon"></div><div class="orbit-label">KEPLER MISSION · EXOPLANET SEARCH</div>
+ </div>
+</section>
+
+<section class="section" id="how">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">First, understand the signal</div><h2>How can a telescope find a hidden world?</h2><p class="section-intro">Kepler used the <b>transit method</b>. It watched stars and looked for a tiny, repeated decrease in their brightness. That dip can happen when a planet passes in front of its star from our point of view.</p></div>
+  <div class="panel transit-grid">
+   <div class="transit-visual"><div class="star-disc"><div class="transit-planet"></div></div></div>
+   <div class="transit-copy"><h3>A planet briefly dims its star</h3><p>Imagine looking at a bright lamp while a small object crosses in front of it. The lamp appears slightly dimmer. Astronomers measure this change in light over time, then study the shape and repetition of the dip.</p><p>But not every dip is caused by a planet. Eclipsing stars, instrumental effects and other phenomena can imitate a planetary transit. That is why candidates need careful analysis.</p></div>
+  </div>
+  <div class="steps">
+   <div class="step"><strong>01 · OBSERVE</strong><span>A telescope records a star's brightness repeatedly.</span></div>
+   <div class="step"><strong>02 · MEASURE</strong><span>Scientists measure the dip, its duration and how often it repeats.</span></div>
+   <div class="step"><strong>03 · ANALYSE</strong><span>ExoHunter evaluates the measurements against patterns learned from labelled examples.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="missions">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">Your exploration begins</div><h2>Choose your discovery mission</h2><p class="section-intro">Start with a guided example or explore a signal yourself. The first mission loads a real confirmed observation already used during your project testing.</p></div>
+  <div class="missions">
+   <article class="panel mission"><div class="mission-no">MISSION 01</div><h3>Find a Planet</h3><p>Examine a real Kepler observation labelled as confirmed in the catalogue. See how the model evaluates its measurements.</p><button class="btn primary" type="button" id="confirmedMission">Load confirmed example&nbsp; →</button></article>
+   <article class="panel mission"><div class="mission-no">MISSION 02</div><h3>Spot a False Signal</h3><p>Learn why a transit-like dip is not always a planet. Use a false-positive row from your KOI dataset to test the model without relying on invented measurements.</p><button class="btn secondary" type="button" id="falseMission">Explore false positives&nbsp; →</button></article>
+   <article class="panel mission"><div class="mission-no">MISSION 03</div><h3>Become a Planet Hunter</h3><p>Enter your own measurements. You can fill the values you know; the trained pipeline handles a limited number of missing measurements.</p><a class="btn secondary" href="#analyzer">Open signal analyzer&nbsp; →</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="analyzer">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">The analysis station</div><h2>Examine a Kepler signal</h2><p class="section-intro">Enter the 12 measurements used by the model. Hover or tap the small <b>?</b> beside a measurement to see what it means.</p></div>
+  <div class="form-layout">
+   <section class="panel form-panel">
+    <h3>Signal measurements</h3><p class="sub" id="formHint">Provide at least five numeric measurements. Blank fields are handled by the model's training-time imputer.</p>
+    <form id="predictionForm"><div class="fields" id="fields"></div><div class="form-actions"><button class="btn primary" id="submitBtn" type="submit">Analyse this signal&nbsp; →</button><button class="btn secondary" type="button" id="clearBtn">Clear fields</button></div></form>
+   </section>
+   <section class="panel result" id="result" aria-live="polite">
+    <div class="tag">Prediction result</div><h3>Awaiting a signal</h3><p class="result-empty">Your model's classification, probability estimate and feature explanation will appear here after analysis.</p>
+   </section>
+  </div>
+  <div class="disclaimer">Important: ExoHunter is an educational machine-learning demonstration. Its output describes how closely an observation resembles examples labelled as confirmed planets or false positives in the training data. A model probability is not proof of a planet, and it is not a substitute for astronomical follow-up.</div>
+ </div>
+</section>
+
+<section class="section" id="glossary">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">Decode the astronomy</div><h2>Space & science glossary</h2><p class="section-intro">A quick guide to the terms in this project. Search for a word if you want a short explanation.</p></div>
+  <div class="glossary-tools"><input type="search" id="glossarySearch" placeholder="Search a term, e.g. transit depth…"></div>
+  <div class="glossary" id="glossaryList">
+   <article class="term"><strong>Exoplanet</strong><p>A planet that orbits a star outside our Solar System.</p></article>
+   <article class="term"><strong>Kepler</strong><p>NASA's space telescope mission that monitored the brightness of stars to search for exoplanets.</p></article>
+   <article class="term"><strong>KOI</strong><p>Kepler Object of Interest: a star with a signal that was identified for further investigation as a possible planet host.</p></article>
+   <article class="term"><strong>Transit</strong><p>The event in which a planet passes in front of its star from our viewpoint, causing a small drop in observed brightness.</p></article>
+   <article class="term"><strong>Orbital period</strong><p>The time a planet takes to complete one orbit around its star. In this project it is measured in days.</p></article>
+   <article class="term"><strong>Transit epoch</strong><p>The reference time of a measured transit. The dataset records it in the time system used by the Kepler catalogue.</p></article>
+   <article class="term"><strong>Impact parameter</strong><p>A measure of how centrally the planet crosses the star's visible disc. A value near zero indicates a more central path.</p></article>
+   <article class="term"><strong>Transit duration</strong><p>How long the observed transit lasts, measured in hours in this dataset.</p></article>
+   <article class="term"><strong>Transit depth</strong><p>How much the star's brightness falls during a transit. It is recorded in parts per million (ppm).</p></article>
+   <article class="term"><strong>Planet radius</strong><p>The estimated radius of the possible planet, expressed relative to Earth's radius.</p></article>
+   <article class="term"><strong>Equilibrium temperature</strong><p>A model-based estimate of a planet's temperature assuming a simplified balance between absorbed and emitted energy. It is not a direct surface-temperature measurement.</p></article>
+   <article class="term"><strong>Insolation flux</strong><p>The amount of stellar energy received per unit area relative to the amount Earth receives from the Sun.</p></article>
+   <article class="term"><strong>Transit SNR</strong><p>Signal-to-noise ratio: a measure of how strong the transit-like signal is compared with the noise in the observations.</p></article>
+   <article class="term"><strong>Stellar temperature</strong><p>The estimated effective temperature of the host star, measured in kelvin (K).</p></article>
+   <article class="term"><strong>Stellar surface gravity</strong><p>A quantity related to the star's surface gravity, commonly represented as log₁₀(g) in cgs units in stellar catalogues.</p></article>
+   <article class="term"><strong>Stellar radius</strong><p>The estimated radius of the host star relative to the Sun's radius.</p></article>
+   <article class="term"><strong>Machine learning</strong><p>A way for computers to learn patterns from examples and use those patterns to make predictions on new data.</p></article>
+   <article class="term"><strong>Classification</strong><p>A machine-learning task that assigns an input to one of a set of categories. Here the categories are confirmed-planet-like and false-positive-like.</p></article>
+   <article class="term"><strong>False positive</strong><p>A signal that looks like a possible planet transit but is explained by something else, such as an eclipsing binary star or an instrumental effect.</p></article>
+   <article class="term"><strong>Probability estimate</strong><p>The model's estimated likelihood for a class, based on patterns learned during training. It is not automatically the same as a scientifically calibrated probability.</p></article>
+   <article class="term"><strong>SHAP</strong><p>A method for explaining a model prediction by estimating how much each input feature contributes relative to a chosen background dataset.</p></article>
+  </div>
+ </div>
+</section>
+</main>
+<footer>EXOHUNTER · Educational project using the NASA Exoplanet Archive Kepler Objects of Interest (KOI) catalogue.<br>Predictions are model estimates only and must not be interpreted as scientific confirmation.</footer>
+
+<script>
+const fields=[
+ ["koi_period","Orbital period (days)","365","Time taken by the planet to complete one orbit around its star."],
+ ["koi_time0bk","Transit epoch","100","Reference time of a transit in the Kepler catalogue's time system."],
+ ["koi_impact","Impact parameter","0.5","Describes how centrally the planet crosses the star's disc."],
+ ["koi_duration","Transit duration (hours)","3","How long the transit-like event lasts."],
+ ["koi_depth","Transit depth (ppm)","500","The measured drop in stellar brightness, in parts per million."],
+ ["koi_prad","Planet radius (Earth radii)","2","Estimated size of the possible planet compared with Earth."],
+ ["koi_teq","Equilibrium temperature (K)","500","Simplified estimated temperature based on energy balance; not a direct surface reading."],
+ ["koi_insol","Insolation flux","1","Stellar energy received relative to what Earth receives from the Sun."],
+ ["koi_model_snr","Transit signal-to-noise","10","How strong the transit-like signal is compared with measurement noise."],
+ ["koi_steff","Stellar temperature (K)","5500","Estimated effective temperature of the host star."],
+ ["koi_slogg","Stellar surface gravity","4.4","Logarithmic measure of the host star's surface gravity."],
+ ["koi_srad","Stellar radius (solar radii)","1","Estimated host-star radius compared with the Sun."]
+];
+const container=document.getElementById("fields");
+fields.forEach(([name,label,placeholder,tip])=>{
+ const d=document.createElement("div");d.className="field";
+ const l=document.createElement("label");l.htmlFor=name;l.append(document.createTextNode(label+" "));
+ const info=document.createElement("span");info.className="info";info.textContent="?";info.tabIndex=0;info.setAttribute("data-tip",tip);info.setAttribute("aria-label",tip);l.append(info);
+ const input=document.createElement("input");input.id=name;input.name=name;input.type="number";input.step="any";input.placeholder=placeholder;
+ d.append(l,input);container.appendChild(d);
+});
+const confirmedSample={
+ koi_period:9.488036,koi_time0bk:170.53875,koi_impact:0.146,koi_duration:2.9575,
+ koi_depth:615.8,koi_prad:2.26,koi_teq:793,koi_insol:93.59,koi_model_snr:35.8,
+ koi_steff:5455,koi_slogg:4.467,koi_srad:0.927
+};
+function fillForm(sample){
+ fields.forEach(([name])=>document.getElementById(name).value=sample[name]??"");
+ document.getElementById("analyzer").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("confirmedMission").addEventListener("click",()=>{
+ fillForm(confirmedSample);
+ document.getElementById("formHint").textContent="Loaded catalogue observation K00752.01, a confirmed example. Run the analysis to see the model's result.";
+});
+document.getElementById("falseMission").addEventListener("click",()=>{
+ document.getElementById("analyzer").scrollIntoView({behavior:"smooth"});
+ document.getElementById("formHint").textContent="False-positive challenge: use a row labelled FALSE POSITIVE from your dataset (for example K00754.01, if present). Enter its 12 measurements, then analyse. No sample values have been fabricated.";
+ document.getElementById("result").innerHTML='<div class="tag">Mission 02 · False signal</div><h3>Can you spot the impostor?</h3><p class="result-empty">Find a FALSE POSITIVE observation in your local KOI dataset and enter its measurements. The model will evaluate the signal. This keeps the exercise tied to real catalogue data.</p>';
+});
+document.getElementById("clearBtn").addEventListener("click",()=>{
+ fields.forEach(([name])=>document.getElementById(name).value="");
+ document.getElementById("formHint").textContent="Provide at least five numeric measurements. Blank fields are handled by the model's training-time imputer.";
+});
+async function checkHealth(){
+ const status=document.getElementById("apiStatus");
+ try{const r=await fetch("/health");const j=await r.json();status.textContent=j.model_loaded?"● API connected · Model loaded":"● API connected · Model missing";status.style.color=j.model_loaded?"var(--mint)":"var(--gold)"}
+ catch(e){status.textContent="● API unavailable";status.style.color="var(--red)"}
+}
+checkHealth();
+document.getElementById("predictionForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=document.getElementById("submitBtn"),result=document.getElementById("result");
+ btn.disabled=true;btn.textContent="Analysing signal…";
+ const payload={};fields.forEach(([name])=>{const v=document.getElementById(name).value;payload[name]=v===""?null:Number(v)});
+ try{
+  const response=await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Prediction request failed");
+  const p=Math.max(0,Math.min(100,Number(data.probability_confirmed_like)*100));
+  const shapRows=(data.shap_explanation||[]).map(x=>`<li><b>${escapeHtml(x.feature.replaceAll("_"," "))}</b>: ${Number(x.contribution)>0?"+":""}${Number(x.contribution).toFixed(5)} <span style="color:var(--muted)">· relative contribution</span></li>`).join("");
+  const isConfirmed=data.predicted_class===1;
+  result.innerHTML=`<div class="tag">Analysis complete</div><div class="prediction">${escapeHtml(data.prediction.replaceAll("-"," "))}</div><div class="prob">${p.toFixed(1)}%</div><div class="note">Confirmed-planet-like model probability</div><div class="meter"><div style="width:${p}%"></div></div><div class="note">False-positive-like probability: <b>${(100-p).toFixed(1)}%</b><br>${escapeHtml(data.note||"Model estimate only.")}</div><div class="note"><b>Why did the model decide this?</b><ul class="shap-list">${shapRows||"<li>SHAP explanation unavailable for this run. The prediction can still be returned by the model.</li>"}</ul>${escapeHtml(data.explanation_note||"")}</div>`;
+  result.scrollIntoView({behavior:"smooth",block:"nearest"});
+ }catch(err){
+  result.innerHTML=`<div class="tag">Prediction result</div><h3 style="color:var(--red)">Unable to predict</h3><p class="note" style="color:var(--red)">${escapeHtml(err.message)}</p>`;
+ }finally{btn.disabled=false;btn.textContent="Analyse this signal →"}
+});
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("glossarySearch").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();
+ document.querySelectorAll("#glossaryList .term").forEach(card=>card.classList.toggle("hidden",!card.textContent.toLowerCase().includes(q)));
+});
+</script>
+</body>
+</html>
